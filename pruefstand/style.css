@@ -130,6 +130,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.900;st
 .merke{border-radius:16px;padding:14px 16px;background:var(--akzfl);display:grid;gap:4px;line-height:1.48}
 .merke b{color:var(--akz);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 .i.gel{color:var(--gut)}
+.ep{font-size:16.500px;line-height:1.58;overflow-wrap:anywhere;hyphens:auto}
+.zblatt.lang{gap:13px}.zblatt figure{margin:2px -4px}
+.bsp{border-radius:14px;padding:12px 14px 13px;background:var(--bg);box-shadow:inset 3px 0 0 var(--gut),inset 0 0 0 1px var(--lin);display:grid;gap:6px}
+.bsp .bk{font-size:12.500px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--gut)}.bsp .bt{font-weight:700;line-height:1.35}
+.bsp ol{padding-left:20px;display:grid;gap:6px;line-height:1.48;font-size:15.500px}.bsp li::marker{color:var(--mut);font-weight:700}
+.seg{display:flex;background:var(--fl);border-radius:12px;padding:3px;gap:3px}.seg button{flex:1;min-height:38px;border-radius:9px;font-weight:650;font-size:15px;color:var(--mut)}.seg [aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
 /* Formelsatz */
 .fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.25;margin:2px 3px;font-size:.92em}.fr>span:first-child{border-bottom:1.500px solid currentColor;padding:0 4px 1px}.fr>span:last-child{padding:1px 4px 0}
 sub,sup{font-size:.7em;line-height:0}

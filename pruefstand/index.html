@@ -29,8 +29,18 @@
 <script src="speicher.js"></script>
 <script src="app.js"></script>
 <script>
+window.PRUEF_VERSION = '22.12.2026, 11:13 Uhr';
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Neue Fassung: sobald der neue Service Worker übernimmt, einmal neu laden. Mitten in einer Runde nur Hinweis.
+  const sw = navigator.serviceWorker, hatte = !!sw.controller; let fertig = false;
+  sw.addEventListener('controllerchange', () => {
+    if (!hatte || fertig) return; fertig = true;
+    if (window.__pruef?.R) window.__hinweis?.('Neue Fassung geladen. Sie ist beim nächsten Öffnen da.');
+    else location.reload();
+  });
+  sw.register('sw.js', { updateViaCache: 'none' }).then(r => {
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); });
+  }).catch(() => {});
   navigator.storage?.persist?.().catch(() => {});
 }
 </script>

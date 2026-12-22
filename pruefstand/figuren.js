@@ -30,5 +30,22 @@ const F = {
     let m = ''; for (let t = 0; t <= 8500; t += 500) m += `<path class="gm" d="M${X(t)} 200V30"/>`;
     return wrap(350, 245, 'Geordnete Jahresdauerlinie der Heizleistung', `<rect x="${X(0)}" y="${Y(P)}" width="${X(h) - X(0)}" height="${200 - Y(P)}" class="flaeche"/>` + achsen(48, 332, 200, 30, 'Stunden im Jahr [h]', 'Leistung [kW]', [0, 2000, 4000, 6000, 8000].map(t => [X(t), t.toLocaleString('de-DE')]), [0, 5, 10, 15, 20].map(p => [Y(p), p]), m) + `<path class="kurve k3" d="${s}"/><path class="kurve" d="M${X(0)} ${Y(P)}H${X(h)}V200"/>` + T(X(150), Y(P) + 18, `BHKW ${P} kW`, 'start', 'lab')); },
 };
+const AK = 'style="stroke:var(--akz);stroke-width:2.500;fill:none"', RT = 'style="stroke:var(--rot);stroke-width:1.600;fill:none;stroke-dasharray:5 4"';
+F.taupunkt = () => wrap(360, 230, 'Temperaturverlauf durch eine ungedämmte Außenwand mit Taupunkt', `<rect x="120" y="30" width="140" height="170" style="fill:var(--fl2)"/>${T(190, 220, 'Mauerwerk')}
+ <path d="M30 64H120L260 178H340" ${AK}/><path d="M30 104H340" ${RT}/>
+ <circle cx="169" cy="104" r="5" style="fill:var(--rot)"/>${T(36, 56, 'innen 20 °C', 'start', 'lab')}${T(334, 170, 'außen −5 °C', 'end', 'lab')}
+ ${T(36, 98, 'Taupunkt 9,3 °C', 'start')}${T(180, 92, 'ab hier kälter als der Taupunkt', 'start')}`);
+F.kaeltekreis = () => wrap(380, 225, 'Kältekreis einer Wärmepumpe', `<path d="M120 70H260V180H120Z" style="stroke:var(--mut);stroke-width:2;fill:none"/>
+ <path d="M114 88l6-8 6 8M231 64l8 6-8 6M254 162l6 8 6-8M156 174l-8 6 8 6" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+ <rect x="104" y="98" width="32" height="56" rx="8" style="fill:var(--akzfl);stroke:var(--akz)"/>${T(98, 116, 'Verdampfer', 'end', 'lab')}
+ <rect x="244" y="98" width="32" height="56" rx="8" style="fill:var(--rotfl);stroke:var(--rot)"/>${T(282, 116, 'Kondensator', 'start', 'lab')}
+ <circle cx="190" cy="70" r="20" style="fill:var(--bg);stroke:var(--ink);stroke-width:2"/>${T(190, 75, 'M', 'middle', 'lab')}${T(216, 46, 'Verdichter', 'start', 'lab')}
+ ${T(190, 14, 'Strom', 'middle')}<path d="M190 20V44M185 38l5 6 5-6" style="stroke:var(--ink);stroke-width:1.600;fill:none"/>
+ <path d="M176 170l28 20v-20l-28 20z" style="fill:var(--bg);stroke:var(--ink);stroke-width:2"/>${T(190, 214, 'Expansionsventil', 'middle', 'lab')}
+ <path d="M14 140H98M90 134l8 6-8 6" ${AK}/>${T(14, 160, 'Umweltwärme', 'start')}
+ <path d="M282 140H366M358 134l8 6-8 6" style="stroke:var(--rot);stroke-width:2.500;fill:none"/>${T(366, 160, 'Heizwärme', 'end')}
+ ${T(252, 104, 'heißes Gas', 'end')}${T(130, 164, 'kaltes Kältemittel', 'start')}`);
+F.energiekette = () => wrap(360, 200, 'Energiekette von der Primärenergie zur Nutzenergie', [['Primärenergie', 'mit Förderung, Umwandlung, Transport', 330, 'var(--mut)'], ['Endenergie', 'was du kaufst: Gas, Öl, Strom, Holz', 270, 'var(--akz)'], ['Nutzenergie', 'Wärme im Raum und am Wasserhahn', 220, 'var(--gut)']]
+ .map(([n, t, w, c], k) => `<rect x="15" y="${15 + k * 62}" width="${w}" height="34" rx="9" style="fill:${c};opacity:.18"/><rect x="15" y="${15 + k * 62}" width="6" height="34" rx="3" style="fill:${c}"/>${T(30, 37 + k * 62, n, 'start', 'lab')}${T(30, 64 + k * 62, t, 'start')}`).join(''));
 window.figur = f => { if (!f) return ''; const [n, p] = Array.isArray(f) ? f : [f]; return F[n] ? `<figure>${F[n](p)}</figure>` : ''; };
 })();
