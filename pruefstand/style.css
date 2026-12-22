@@ -115,6 +115,21 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.900;st
 .aussagen{list-style:none;display:grid;gap:9px}.aussagen li{display:grid;gap:2px;line-height:1.38}.aussagen b{font-size:13.500px}.aussagen .ja b{color:var(--gut)}.aussagen .nein b{color:var(--rot)}.aussagen .nein{color:var(--mut)}
 .k.gruen{background:var(--gut);color:var(--bg)}
 .liste label small{display:block;color:var(--mut);font-size:14px}
+/* Lernzettel */
+.lesen{max-width:720px}
+.ueber{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--akz)}
+.zblatt{background:var(--fl);border-radius:18px;padding:16px 17px 17px;display:grid;gap:12px}
+.zblatt h2{font-size:18.500px}
+.pk{list-style:none;display:grid;gap:10px}
+.pk li{position:relative;padding-left:17px;line-height:1.5;font-size:16.500px;overflow-wrap:anywhere;hyphens:auto}
+.pk li::before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--akz)}
+.pk b{font-weight:700}
+.fkarte{background:var(--bg);border-radius:14px;padding:11px 14px 12px;display:grid;gap:6px;box-shadow:inset 0 0 0 1px var(--lin)}
+.fkarte .fn{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.fkarte ul{list-style:none;display:grid;gap:2px;font-size:14.500px;color:var(--mut)}.fkarte>p.kl{color:var(--mut)}
+.merke{border-radius:16px;padding:14px 16px;background:var(--akzfl);display:grid;gap:4px;line-height:1.48}
+.merke b{color:var(--akz);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.i.gel{color:var(--gut)}
 /* Formelsatz */
 .fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.25;margin:2px 3px;font-size:.92em}.fr>span:first-child{border-bottom:1.500px solid currentColor;padding:0 4px 1px}.fr>span:last-child{padding:1px 4px 0}
 sub,sup{font-size:.7em;line-height:0}

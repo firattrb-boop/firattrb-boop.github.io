@@ -20,7 +20,7 @@ const satz = t => {
 const klein = t => esc(t).replace(/(\d) (%|°C|K\b|kW|m²|m³|cm\b|W\/)/g, '$1\u00a0$2').replace(/\^([^^]+)\^/g, '<sup>$1</sup>').replace(/_([A-Za-z0-9äöüÄÖÜ]+(?:,[A-Za-z0-9äöüÄÖÜ]+)*)/g, '<sub>$1</sub>');
 
 /* ---------- Symbole ---------- */
-const I = { karte: 'M4 6h13v12H4zM8 3h12v12', luecke: 'M3 8h5M16 8h5M3 16h10M10 6h4v4h-4zM15 14h6v4h-6z', haus: 'M3 11 12 4l9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6', themen: 'M4 6h16M4 12h16M4 18h10', pruef: 'M7 4h10v17H7zM10 4V2.500h4V4M10 10h4M10 14h4', formel: 'M17 5H7l6 7-6 7h10', stand: 'M5 20v-7M12 20V5M19 20v-10', zu: 'M6 6l12 12M18 6 6 18', merk: 'M7 4h10v16l-5-4-5 4z', re: 'M9 5l7 7-7 7', li: 'M15 5l-7 7 7 7', ok: 'M5 12.500 10 17.500 19 7', rech: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01', tipp: 'M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V16h-7v-2.100A6 6 0 0 1 12 3z', fehler: 'M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4', blitz: 'M13 3 5 13.500h6L10 21l8-10.500h-6z', such: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', gitter: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', uhr: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.500l3 2' };
+const I = { buch: 'M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.500 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V19', karte: 'M4 6h13v12H4zM8 3h12v12', luecke: 'M3 8h5M16 8h5M3 16h10M10 6h4v4h-4zM15 14h6v4h-6z', haus: 'M3 11 12 4l9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6', themen: 'M4 6h16M4 12h16M4 18h10', pruef: 'M7 4h10v17H7zM10 4V2.500h4V4M10 10h4M10 14h4', formel: 'M17 5H7l6 7-6 7h10', stand: 'M5 20v-7M12 20V5M19 20v-10', zu: 'M6 6l12 12M18 6 6 18', merk: 'M7 4h10v16l-5-4-5 4z', re: 'M9 5l7 7-7 7', li: 'M15 5l-7 7 7 7', ok: 'M5 12.500 10 17.500 19 7', rech: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01', tipp: 'M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V16h-7v-2.100A6 6 0 0 1 12 3z', fehler: 'M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4', blitz: 'M13 3 5 13.500h6L10 21l8-10.500h-6z', such: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', gitter: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', uhr: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.500l3 2' };
 const i = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 
 /* ---------- Aufgabenbestand ---------- */
@@ -125,10 +125,24 @@ themen() {
   return `<div class="seite"><h1>Üben</h1><section class="liste">${schnell()}</section>
   ${[1, 2, 3].map(n => `<section><div class="kopfz"><h2>${TEILE[n]}</h2><span class="mut kl">${proz(teilK(n))}</span></div><div class="liste">${THEMEN.filter(t => t.teil === n).map(t => { const a = JE.get(t.id), g = a.filter(x => S().q[x.id]).length; return `<button data-a="thema" data-t="${t.id}">${pkt(t.id)}<span class="t">${t.name}<small>${g} von ${a.length} gesehen</small></span><span class="z">${proz(koennen(t.id))}</span>${i('re', 'p')}</button>`; }).join('')}</div></section>`).join('')}</div>`;
 },
+zettel() {
+  const g = S().gel || {}, n = THEMEN.filter(t => g[t.id]).length;
+  return `<div class="seite"><button class="zur" data-a="zurueck">${i('li')}Zurück</button><div><h1>Lernzettel</h1><p class="mut" style="margin-top:7px">Das Wichtigste je Thema zum Durchlesen. Danach mit den Aufgaben festigen. ${n ? `${n} von ${THEMEN.length} gelesen.` : ''}</p></div>
+  ${[1, 2, 3].map(n => `<section><h2 style="margin-bottom:11px">${TEILE[n]}</h2><div class="liste">${THEMEN.filter(t => t.teil === n).map(t => `<button data-a="lies" data-t="${t.id}">${g[t.id] ? i('ok', 'gel') : i('buch')}<span class="t">${t.name}<small>${g[t.id] ? 'Gelesen' : `${LZ(t.id)} Minuten Lesezeit`}</small></span>${i('re', 'p')}</button>`).join('')}</div></section>`).join('')}</div>`;
+},
+lernen() {
+  const t = TH.get(V.t), w = WISSEN[t.id] || [], nx = THEMEN[THEMEN.indexOf(t) + 1], a = JE.get(t.id);
+  return `<div class="seite lesen"><button class="zur" data-a="zurueckL">${i('li')}Zurück</button>
+  <div><p class="ueber">Lernzettel · ${TEILE[t.teil]}</p><h1>${t.name}</h1><p class="mut" style="margin-top:7px">${LZ(t.id)} Minuten Lesezeit, danach ${a.length} Aufgaben zum Festigen.</p></div>
+  ${w.map(b => b.m ? `<aside class="merke"><b>Merke</b><p>${fett(b.m)}</p></aside>` : `<section class="zblatt"><h2>${klein(b.h)}</h2>${zettelT(b.p)}</section>`).join('')}
+  <div style="display:grid;gap:10px"><button class="k" data-a="uebe" data-t="${t.id}">${Math.min(10, a.length)} Aufgaben dazu üben</button><button class="k zwei" data-a="karten" data-t="${t.id}">Karteikarten zum Thema</button></div>
+  ${nx ? `<div class="liste"><button data-a="lies" data-t="${nx.id}">${i('buch')}<span class="t"><small>Nächster Lernzettel</small>${nx.name}</span>${i('re', 'p')}</button></div>` : ''}</div>`;
+},
 thema() {
   const t = TH.get(V.t), a = JE.get(t.id), n = k => a.filter(x => x.k === k).length, k = koennen(t.id), re = n('r');
   return `<div class="seite"><button class="zur" data-a="zurueck">${i('li')}Zurück</button><div><h1>${t.name}</h1><p class="mut" style="margin-top:7px">Teil ${t.teil}, ${TEILE[t.teil]}. Im Haus: ${t.ort}.</p></div>
   <div style="display:flex;align-items:center;gap:13px">${balken(k, waermefarbe(k))}<b>${proz(k)}</b></div>
+  <div class="liste"><button data-a="lies" data-t="${t.id}">${S().gel?.[t.id] ? i('ok', 'gel') : i('buch')}<span class="t"><b>Lernzettel lesen</b><small>Das Wichtigste in ${LZ(t.id)} Minuten${S().gel?.[t.id] ? ', schon gelesen' : ''}</small></span>${i('re', 'p')}</button></div>
   <div style="display:grid;gap:10px"><button class="k" data-a="uebe" data-t="${t.id}">${Math.min(10, a.length)} Aufgaben üben</button><div class="reihe"><button class="k zwei" data-a="karten" data-t="${t.id}">Karteikarten</button>${re ? `<button class="k zwei" data-a="uebe" data-t="${t.id}" data-k="r">Nur Rechnen</button>` : ''}</div></div>
   <section><div class="kopfz"><h2>Alle Aufgaben</h2><span class="mut kl">${a.length}</span></div><div class="liste">${a.map(x => `<button data-a="eine" data-id="${x.id}"><i class="pkt" style="background:${box(x.id) ? waermefarbe(WERT[box(x.id)]) : 'transparent;box-shadow:inset 0 0 0 2px var(--mut)'}"></i><span class="t">${klein(x.name)}<small>${ART[x.k]}${S().mark[x.id] ? ', gemerkt' : ''}</small></span></button>`).join('')}</div></section></div>`;
 },
@@ -166,7 +180,7 @@ stand() {
 const zielWert = () => { if (S().ziel) return S().ziel; const te = S().termin, d = te ? bis(te) - 5 : 0; if (!te || d < 1) return 20;
   const offen = ALLE.reduce((s, a) => s + Math.max(0, 4 - box(a.id)), 0); return Math.max(10, Math.min(80, Math.ceil(offen * .9 / d / 5) * 5)); };
 const faelligN = () => { const h = heute(); return Object.values(S().q).filter(a => a[1] <= h).length; };
-const schnell = () => [['rechnen', 'rech', 'Rechnen', 'Immer neue Zahlen, mit Rechenweg'], ['karten', 'karte', 'Karteikarten', 'Ruhig lernen: aufdecken, selbst einschätzen'], ['mc', 'ok', 'Single und Multiple Choice', '10 gemischte Fragen'], ['luecken', 'luecke', 'Lückentexte', 'Begriffe an die richtige Stelle setzen'], ['fehler', 'fehler', 'Fehler wiederholen', pl(fehler().length, 'offene Aufgabe', 'offene Aufgaben')], ['gemerkt', 'merk', 'Gemerkte Aufgaben', pl(gemerkt().length, 'Aufgabe', 'Aufgaben')]]
+const schnell = () => [['zettel', 'buch', 'Lernzettel', 'Das Wichtigste je Thema zum Durchlesen'], ['rechnen', 'rech', 'Rechnen', 'Immer neue Zahlen, mit Rechenweg'], ['karten', 'karte', 'Karteikarten', 'Ruhig lernen: aufdecken, selbst einschätzen'], ['mc', 'ok', 'Single und Multiple Choice', '10 gemischte Fragen'], ['luecken', 'luecke', 'Lückentexte', 'Begriffe an die richtige Stelle setzen'], ['fehler', 'fehler', 'Fehler wiederholen', pl(fehler().length, 'offene Aufgabe', 'offene Aufgaben')], ['gemerkt', 'merk', 'Gemerkte Aufgaben', pl(gemerkt().length, 'Aufgabe', 'Aufgaben')]]
   .map(([a, s, n, x]) => `<button data-a="${a}">${i(s)}<span class="t">${n}<small>${x}</small></span>${i('re', 'p')}</button>`).join('');
 const verlauf = ex => `<div class="hist" role="img" aria-label="Ergebnisse der letzten Prüfungen">${ex.slice(-8).map(e => { const p = e.p / e.m; return `<div class="${p >= .6 ? 'ok' : ''}" style="height:${Math.max(16, p * 100)}%">${Math.round(p * 100)}</div>`; }).join('')}</div><p class="mut kl" style="margin-top:9px">Zuletzt am ${new Date(ex.at(-1).d).toLocaleDateString('de-DE')}: ${z(ex.at(-1).p, 1)} von ${z(ex.at(-1).m)} Punkten</p>`;
 const fliste = s => {
@@ -175,6 +189,11 @@ const fliste = s => {
   if (!g.length && !tb.length) return '<p class="leer">Keine Formel gefunden. Versuche es mit einem kürzeren Begriff.</p>';
   return g.map(([n, l]) => `<section><h2 style="margin-bottom:11px">${n}</h2><div class="liste">${l.map(f => formelK(f, !!s && l.length < 3)).join('')}</div></section>`).join('') + (tb.length ? `<section><h2 style="margin-bottom:11px">Tabellen</h2><div class="liste">${tb.map(([n, h, r]) => `<details class="fz" ${s ? 'open' : ''}><summary><span class="t" style="flex:1">${klein(n)}</span>${i('re', 'p')}</summary><div class="b"><table><thead><tr>${h.map(x => `<th>${klein(x)}</th>`).join('')}</tr></thead><tbody>${r.map(x => `<tr>${x.map(y => `<td>${klein(y)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`).join('')}</div></section>` : '');
 };
+const LZ = t => Math.max(2, Math.round(JSON.stringify(WISSEN[t] || []).length / 1100));
+const fett = x => satz(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const zettelT = w => { let h = '', ul = false; const zu = () => { if (ul) { h += '</ul>'; ul = false; } };
+  for (const [k, x] of w) { if (k === 'f') { zu(); const f = formel(x); h += `<div class="fkarte"><p class="fn">${klein(f[1])}</p>${formelI(f)}</div>`; } else { if (!ul) { h += '<ul class="pk">'; ul = true; } h += `<li>${fett(x)}</li>`; } }
+  zu(); return h; };
 const formelI = f => `<div class="formel">${f[2].split('   ').map(t => /^(und|oder|mit)$/.test(t) ? `<span class="mut kl"> ${t} </span>` : satz(t)).join(' ')}</div><ul>${f[3].map(x => `<li>${satz(x)}</li>`).join('')}</ul><p class="kl">${satz(f[4])}</p>`;
 const formelK = (f, auf) => { const r = RECHNEN.filter(x => x.f === f[0]); return `<details class="fz" ${auf ? 'open' : ''}><summary><span class="t" style="flex:1">${f[1]}</span>${i('re', 'p')}</summary><div class="b">${formelI(f)}${r.length && !R ? `<button class="k zwei" style="background:var(--bg)" data-a="formelueben" data-f="${f[0]}">Damit rechnen</button>` : ''}</div></details>`; };
 const formel = id => FORMELN.flatMap(g => g[1]).find(f => f[0] === id);
@@ -307,7 +326,9 @@ const rechner = () => { const q = R && !R.fertig && aufgabe(R.l[R.i]); blatt('Ta
 /* ---------- Bedienung ---------- */
 const wende = tab => { V = { tab }; zeige(); };
 const H = {
-  tab: d => wende(d.tab), zurueck: () => { V.sub = null; zeige(); }, thema: d => { V.sub = 'thema'; V.t = d.t; zeige(); }, themaraus: d => { R = null; V = { tab: 'themen', sub: 'thema', t: d.t }; zeige(); },
+  tab: d => wende(d.tab), zurueck: () => { V.sub = null; zeige(); }, zettel: () => { V.sub = 'zettel'; zeige(); },
+  lies: d => { if (V.sub !== 'lernen') V.von = V.sub || null; V.sub = 'lernen'; V.t = d.t; (S().gel ||= {})[d.t] = Date.now(); Stand.sichern(); zeige(); },
+  zurueckL: () => { V.sub = V.von || null; V.von = null; zeige(); }, thema: d => { V.sub = 'thema'; V.t = d.t; zeige(); }, themaraus: d => { R = null; V = { tab: 'themen', sub: 'thema', t: d.t }; zeige(); },
   mix: () => start(tagesmix(), 'Tagesmix'), weiter: () => { R = Stand.runde(); if (R) zeige(); },
   luecken: () => start(misch(ALLE.filter(a => a.k === 'l')).sort((a, b) => box(a.id) - box(b.id)).slice(0, 8).map(a => a.id), 'Lückentexte'),
   karten: d => start(kartenstapel(d.t), 'Karteikarten', 'karten'),

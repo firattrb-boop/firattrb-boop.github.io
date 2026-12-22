@@ -1,6 +1,6 @@
 /* Lernstand: lokal, im Konto (Web) oder in der iOS-App gespeichert */
 (() => {
-const KEY = 'pruefstand.v1', leer = () => ({ v: 1, ep: 0, ts: 0, q: {}, tage: {}, ex: [], mark: {}, ziel: 0, termin: null, erin: null });
+const KEY = 'pruefstand.v1', leer = () => ({ v: 1, ep: 0, ts: 0, q: {}, tage: {}, ex: [], mark: {}, gel: {}, ziel: 0, termin: null, erin: null });
 const nativ = window.webkit?.messageHandlers?.app;
 const tag = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
 const lies = s => { try { const o = typeof s === 'string' ? JSON.parse(s) : s; return o && o.v === 1 ? { ...leer(), ...o } : null; } catch { return null; } };
@@ -12,7 +12,7 @@ const mische = (a, b) => {
   for (const k in a.q) if (!q[k] || a.q[k][2] >= q[k][2]) q[k] = a.q[k];
   for (const k in a.tage) if (!tage[k] || a.tage[k][0] >= tage[k][0]) tage[k] = a.tage[k];
   const ex = [...new Map([...b.ex, ...a.ex].map(e => [e.d, e])).values()].sort((x, y) => x.d - y.d).slice(-40);
-  return { ...neu, q, tage, ex };
+  return { ...neu, q, tage, ex, gel: { ...(b.gel || {}), ...(a.gel || {}) } };
 };
 let S = leer(), ref = null, t = 0, laeuft = false, offen = false, hoerer = () => {};
 try { S = mische(lies(window.__STAND__), lies(localStorage.getItem(KEY))) || S; } catch { S = lies(window.__STAND__) || S; }
