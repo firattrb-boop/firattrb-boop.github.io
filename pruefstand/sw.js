@@ -1,5 +1,5 @@
 // Prüfstand: hält die App offline verfügbar. Neue Version = neuer Cache-Name.
-const CACHE = 'pruefstand-8b5187e9f2';
+const CACHE = 'pruefstand-02ad6157c7';
 const DATEIEN = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "style.css", "fragen.js", "rechnen.js", "formeln.js", "wissen.js", "figuren.js", "haus.js", "speicher.js", "app.js"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
