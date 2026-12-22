@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Prüfstand Energieberater</title>
+<meta name="description" content="Lern-App für die Prüfung zum Energieberater (Wohngebäude): Single und Multiple Choice, Lückentexte, Karteikarten, Rechenaufgaben und Prüfungssimulation.">
+<meta name="claude:search" content="Lern-App für die Qualifikationsprüfung Energieberatung Wohngebäude (QPEB). Übt Single Choice, Multiple Choice, Richtig/Falsch, Lückentexte, Karteikarten und Rechenaufgaben mit immer neuen Zahlen, zeigt den Lernstand als Haus im Wärmebild und simuliert die schriftliche Prüfung mit 120 Punkten. Mit Formelsammlung, Taschenrechner und Statistik. Quiz- und Karteikarten-App im Stil einer iPhone-App.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prüfstand">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f2b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"><main id="view" tabindex="-1"></main><nav id="tabs" aria-label="Bereiche"></nav></div>
+<div id="blatt"></div>
+<div id="toast" role="status"></div>
+<script src="fragen.js"></script>
+<script src="rechnen.js"></script>
+<script src="formeln.js"></script>
+<script src="figuren.js"></script>
+<script src="haus.js"></script>
+<script src="speicher.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.storage?.persist?.().catch(() => {});
+}
+</script>
+</body>
+</html>
